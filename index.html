@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mzansi Guard</title>
+<style>
+    * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; background: #F2F2F2; }
+  .header { background: #0A2540; padding: 25px 15px 30px; text-align: center; color: white; }
+  .header svg { width: 95px; height: 105px; display: block; margin: 0 auto 10px; overflow: visible; }
+  .header h1 { margin: 5px 0 0; font-size: 30px; letter-spacing: 1px; }
+  .header p { margin: 5px 0 0; color: #7FB3E8; font-size: 14px; }
+  .card { background: white; margin: -18px 15px 20px; padding: 20px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+  textarea { width: 100%; height: 120px; padding: 12px; border: 2px solid #ddd; border-radius: 12px; font-size: 16px; }
+  .btn { width: 100%; background: #2A7FCE; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 17px; font-weight: bold; margin-top: 12px; }
+  #result { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; }
+  #result h2 { margin: 0 0 8px; font-size: 20px; }
+  #result p { margin: 4px 0; font-size: 14px; }
+  .footer { text-align: center; color: #888; font-size: 12px; padding-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 2 L92 14 V52 C92 82 72 100 50 108 C28 100 8 82 8 52 V14 Z" fill="#0A2540" stroke="#2A7FCE" stroke-width="3"/>
+    <path d="M32 55 L46 68 L70 38" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>MZANSI GUARD</h1>
+  <p>Protecting Mzansi. One Message At A Time.</p>
+</div>
+
+<div class="card">
+  <textarea id="msg" placeholder="Paste a suspicious message here... e.g. You won R50 000, click here..."></textarea>
+  <button class="btn" onclick="check()">🔍 CHECK MESSAGE</button>
+  <div id="result">
+    <h2 id="title"></h2>
+    <p id="score"></p>
+    <div id="reasons"></div>
+    <p id="advice" style="font-weight:bold; margin-top:10px;"></p>
+  </div>
+</div>
+
+<p class="footer">Made in South Africa 🇿🇦 | Mzansi Guard</p>
+
+<script>
+function check() {
+  let text = document.getElementById('msg').value.toLowerCase();
+  let score = 0;
+  let reasons = [];
+  if (text.includes('won') || text.includes('win') || text.includes('congratulations')) { score += 40; reasons.push('🏆 Prize / winnings trick'); }
+  if (text.includes('http') || text.includes('www.') || text.includes('.com') || text.includes('click')) { score += 30; reasons.push('🔗 Suspicious link'); }
+  if (text.includes('pin') || text.includes('otp') || text.includes('password') || text.includes('verify')) { score += 30; reasons.push('🔑 Asking for PIN / OTP'); }
+  if (text.includes('urgent') || text.includes('now') || text.includes('today only')) { score += 20; reasons.push('⏰ Pressure / urgency'); }
+  if (text.includes('r50') || text.includes('r100') || text.includes('r50000') || text.includes('r50 000')) { score += 20; reasons.push('💰 Big money promise'); }
+  if (score > 100) score = 100;
+  let box = document.getElementById('result');
+  let title = document.getElementById('title');
+  box.style.display = 'block';
+  document.getElementById('score').innerText = 'Score: ' + score + '/100';
+  document.getElementById('reasons').innerHTML = reasons.map(r => '<p>' + r + '</p>').join('');
+  if (score >= 70) {
+    box.style.background = '#FFEBEE'; box.style.border = '2px solid red';
+    title.innerText = '🔴 SCAM - DO NOT CLICK / DO NOT REPLY'; title.style.color = 'red';
+    document.getElementById('advice').innerText = 'Advice: Delete it. Do not click, do not reply, do not send money.';
+  } else if (score >= 40) {
+    box.style.background = '#FFF8E1'; box.style.border = '2px solid orange';
+    title.innerText = '🟡 SUSPICIOUS - BE CAREFUL'; title.style.color = '#E65100';
+    document.getElementById('advice').innerText = 'Advice: Do not click. Call the company on their official number to check.';
+  } else {
+    box.style.background = '#E8F5E9'; box.style.border = '2px solid green';
+    title.innerText = '🟢 LOOKS SAFE'; title.style.color = 'green';
+    document.getElementById('advice').innerText = 'Advice: Looks okay, but still stay sharp.';
+  }
+}
+</script>
+</body>
+</html>
